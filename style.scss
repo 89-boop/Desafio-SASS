@@ -1,0 +1,110 @@
+ 
+$cor-primaria: blue;        
+$cor-destaque: green;        
+$cor-fundo-card: white;      
+$cor-sombra: black; 
+$cor-texto: grey;              
+
+ 
+$espacamento: 1rem;            
+
+ 
+$cor-design: yellow;         
+$cor-desenvolvimento: red; 
+$cor-marketing: blue;      
+$cor-consultoria: purple;     
+
+ 
+@mixin card-estilizado ($raio, $sombra, $cor-borda) {
+    border-radius: $raio;
+    box-shadow: $sombra;
+    border-top: 5px solid $cor-borda; 
+    padding: $espacamento * 2; 
+    transition: transform 0.3s ease; 
+}
+
+ 
+%titulo-card {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: $espacamento;
+    color: $cor-primaria;
+}
+
+%texto-card {
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: justify;
+    color: $cor-texto;
+}
+
+ 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f9;
+    padding: $espacamento * 3;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: $espacamento * 3;
+    color: $cor-texto;
+}
+
+ 
+.cards-servicos {
+     
+    display: grid;
+    gap: $espacamento * 2; 
+    grid-template-columns: 1fr; 
+
+    @media (min-width: 600px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @media (min-width: 992px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    // Nesting dos Cards
+    .card {
+        background-color: $cor-fundo-card;
+        
+        
+        .titulo-card {
+            @extend %titulo-card;
+        }
+
+        .texto-card {
+            @extend %texto-card;
+        }
+
+          
+        &:hover {
+            transform: translateY(-5px); 
+        }
+    }
+ 
+    .servico--design {
+        @include card-estilizado(10px, 0 4px 12px $cor-sombra, $cor-design);
+    }
+
+    .servico--desenvolvimento {
+        @include card-estilizado(10px, 0 4px 12px $cor-sombra, $cor-desenvolvimento);
+    }
+
+    .servico--marketing {
+        @include card-estilizado(10px, 0 4px 12px $cor-sombra, $cor-marketing);
+    }
+
+    .servico--consultoria {
+        @include card-estilizado(10px, 0 4px 12px $cor-sombra, $cor-consultoria);
+    }
+}
